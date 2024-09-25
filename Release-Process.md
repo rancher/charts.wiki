@@ -22,7 +22,7 @@ The Release Team is currently responsible for the long-term maintenance of our p
 
 Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
 
-### Steps to release charts (Out of band || Batch release)
+### Steps to release charts (Out of band Or Batch release)
 - **Pre-requisites:** `ecm-distro-tools`
     - Configure [ecm-distro-tools release binary on your path](https://github.com/rancher/ecm-distro-tools)
     - Configure the `Charts options` on the `~/.ecm-distro-tools/config.json` accordingly to your dev environment:
