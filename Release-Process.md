@@ -72,7 +72,7 @@ upstream        https://github.com/rancher/charts (push)
 11. `Merge!` This will release the charts. 
 12. Wait for the git mirror to synchronize and propagate the changes. (more info at section: X)
 13. Notify the company on Slack for any relevant QA tests. 
-14. Forward-port any charts, if needed, to newer branch lines. 
+14. Forward-port any charts, if needed, to newer branch lines. see: [#Forward-porting charts](#forward-porting-charts)
 15. Update Confluence Table. 
 
 ##### Steps needed on specific conditions
