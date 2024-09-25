@@ -18,12 +18,13 @@ The Release Team is currently responsible for the long-term maintenance of our p
 
 ---
 
-## New Rancher Charts Release
+## New Rancher Charts Release Process
 
 Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
 
-### Steps to release any chart already merged on `dev-v2.*` branch
+### Steps to release charts (Out of band || Batch release)
 0. **Pre-requisites:**
+    - The chart(s) (is/are) already merged on the corresponding `dev-v2.*` branch
     - You have cloned the git repository of the `charts repository` locally, which is up-to-date with the remote changes. 
         - i.e., `git fetch; git checkout <some_dev_branch>; git pull <some_dev_branch>; 
     - Configure [ecm-distro-tools release binary on your path](https://github.com/rancher/ecm-distro-tools)
