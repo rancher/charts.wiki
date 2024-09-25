@@ -18,7 +18,7 @@ The Release Team is currently responsible for the long-term maintenance of our p
 
 ---
 
-## New Rancher Charts Release Process
+# New Rancher Charts Release Process
 
 Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
 
@@ -91,7 +91,7 @@ upstream        https://github.com/rancher/charts (push)
 
 --- 
 
-## Legacy Rancher Charts Release
+# Legacy Rancher Charts Release Process
 
 Only for branch lines `< 2.9` (i.e., `release-v2.8`; `release-v2.7`; `release-v2.6`; etc...)
 
