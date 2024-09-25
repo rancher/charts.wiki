@@ -50,20 +50,22 @@ Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
    - The Pull Request was created with a good template; refine the title with versions and place the Release Team as a reviewer; some examples:
        - [Out of band release example](https://github.com/rancher/charts/pull/4486)
        - [Batch release example](https://github.com/rancher/charts/pull/4464)
-7. Wait for all GitHub Actions jobs to complete. 
+7. Final validations:
+   - Wait for all GitHub Actions jobs to complete. 
+   - At your local repository, execute and validate (Release validation and validation scripts section). 
 8. Ask for a review. **The reviewer must only approve after all jobs are complete.**
 9. After having one approval, add the `regsync-ready` label to the Pull Request.
    - The [regsync GitHub action](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13) will start to sync the images to the Prime registry.
-10. Wait for all GitHub Actions jobs to complete and merged.
-    - This will release the charts. 
-11. Wait for the git mirror to synchronize and propagate the changes. (more info at section: X)
-12. Notify the company on Slack for any relevant QA tests. 
-23. Only for the **latest active release branch**
-    - Wait for the completion of [git-pages workflow](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/git-pages.yaml)
-    - If it fails, there will be a warning on slack. (troubleshoot info on the notes for the step below) 
+10. Wait for all GitHub Actions jobs to be completed.
+11. `Merge!` This will release the charts. 
+12. Wait for the git mirror to synchronize and propagate the changes. (more info at section: X)
+13. Notify the company on Slack for any relevant QA tests. 
 
 ##### Steps needed on specific conditions
-1. Only for **Rancher Minor Version Updates** (i.e,. rancher v2.`X` to a new rancher v2.`X+1`)
+1. Only for the **latest active release branch**
+    - Wait for the completion of [git-pages workflow](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/git-pages.yaml)
+    - If it fails, there will be a warning on slack. (troubleshoot info on the notes for the step below) 
+2. Only for **Rancher Minor Version Updates** (i.e,. rancher v2.`X` to a new rancher v2.`X+1`)
     - If you created a new branch line and it is the first time you have released it. (e.g., `release-v2.11` for release cycle `2.11.0`)
     - Update the feature charts https://github.com/rancher/charts/settings/pages to the new release branch. This is where the icons rancher/rancher are loaded from and the main `index.yaml` feed is loaded for helm CLI like helm repo add rancher-charts `charts.rancher.io`. 
       - It shouldn't affect the actual rancher-tagged releases as those are pinned to specific release branches.
