@@ -26,7 +26,7 @@ Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
 - **Pre-requisites:** `ecm-distro-tools`
     - Configure [ecm-distro-tools release binary on your path](https://github.com/rancher/ecm-distro-tools)
     - Configure the `Charts options` on the `~/.ecm-distro-tools/config.json` accordingly to your dev environment:
-```
+```yaml
         Charts
             Workspace:     /<path_to_your_cloned_charts_repository>/charts
             ChartsRepoURL: https://github.com/rancher/charts
@@ -38,7 +38,7 @@ Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
     - You have cloned the git repository of the `charts repository` locally, which is up-to-date with the remote changes. 
         - i.e., `git fetch; git checkout <some_dev_branch>; git pull <some_dev_branch>;
     - Name the remotes in your local git repo to something like:
-```
+```bash
 release-work/charts » git remote -v                   
 nicholasSUSE    https://github.com/nicholasSUSE/charts (fetch)
 nicholasSUSE    https://github.com/nicholasSUSE/charts (push)
