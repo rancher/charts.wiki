@@ -23,55 +23,68 @@ The Release Team is currently responsible for the long-term maintenance of our p
 Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
 
 ### Steps to release charts (Out of band || Batch release)
-0. **Pre-requisites:**
-    - The chart(s) (is/are) already merged on the corresponding `dev-v2.*` branch
-    - You have cloned the git repository of the `charts repository` locally, which is up-to-date with the remote changes. 
-        - i.e., `git fetch; git checkout <some_dev_branch>; git pull <some_dev_branch>; 
+- **Pre-requisites:** `ecm-distro-tools`
     - Configure [ecm-distro-tools release binary on your path](https://github.com/rancher/ecm-distro-tools)
     - Configure the `Charts options` on the `~/.ecm-distro-tools/config.json` accordingly to your dev environment:
 ```
         Charts
-            Workspace:     /<path_to_your_cloned_charts_repository/charts
+            Workspace:     /<path_to_your_cloned_charts_repository>/charts
             ChartsRepoURL: https://github.com/rancher/charts
             ChartsForkURL: <your_forked_repo_for_charts_URL>
             BranchLines:     [2.10 2.9 2.8]
 ```  
+- **Pre-requisites:** `charts repository`
+    - The chart(s) (is/are) already merged on the corresponding `dev-v2.*` branch
+    - You have cloned the git repository of the `charts repository` locally, which is up-to-date with the remote changes. 
+        - i.e., `git fetch; git checkout <some_dev_branch>; git pull <some_dev_branch>;
+    - Name the remotes in your local git repo to something like:
+```
+release-work/charts » git remote -v                   
+nicholasSUSE    https://github.com/nicholasSUSE/charts (fetch)
+nicholasSUSE    https://github.com/nicholasSUSE/charts (push)
+upstream        https://github.com/rancher/charts (fetch)
+upstream        https://github.com/rancher/charts (push)
+```
+
 1. Fetch && Checkout the target `release-v2.X` branch.
-2. Create a new branch from it; normally, using a standard like: (e.g., `1st-batch-release-2.X.Y`, `oob-release-monitoring,` `fp-from-dev-2X-release-2X`).
-3. Get the list of available charts for releasing or forward-porting:
+2. Create a new branch from it, usually using a standard like: (e.g., `1st-batch-release-2.X.Y`, `oob-release-monitoring,` `fp-from-dev-2X-release-2X`).
+3. Get the list of available charts for releasing:
    - `release list charts 2.X`
 4. Update the local branch (The auto-completion will help a lot):
    - `release update charts 2.9 <chart_name> <version>`
-   - **Repeat this step until updating or charts to release**
+   - **Repeat this step until updating all charts to be released**
 5. Create the Pull Request:
    - `release push charts 2.9 --debug`
    - **Use the debug to inspect what you will push.**
-   - After the command execution, if successful, it will give you the Pull Request URL. 
+   - After the command execution, it will give you the Pull Request URL if successful. 
 6. Edit the Pull Request:
    - The Pull Request was created with a good template; refine the title with versions and place the Release Team as a reviewer; some examples:
        - [Out of band release example](https://github.com/rancher/charts/pull/4486)
        - [Batch release example](https://github.com/rancher/charts/pull/4464)
 7. Final validations:
    - Wait for all GitHub Actions jobs to complete. 
-   - At your local repository, execute and validate (Release validation and validation scripts section). 
+   - At your local repository, execute: [Release validation and validation scripts section](#release-validation-and-validation-scripts)
 8. Ask for a review. **The reviewer must only approve after all jobs are complete.**
-9. After having one approval, add the `regsync-ready` label to the Pull Request.
+9. After having one approval, **add** the `regsync-ready` label to the Pull Request.
    - The [regsync GitHub action](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13) will start to sync the images to the Prime registry.
-10. Wait for all GitHub Actions jobs to be completed.
+10. Wait for all GitHub Actions jobs to be completed again.
+   - You should see an [extra commit](https://github.com/rancher/charts/pull/4486/commits/d92d7625fb328025da979b3b6956bceb7b5731ff) after the jobs finish that was automatically created from the [Generate-Regsync-Config workflow build job](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/regsync-config.yaml#L60).
 11. `Merge!` This will release the charts. 
 12. Wait for the git mirror to synchronize and propagate the changes. (more info at section: X)
 13. Notify the company on Slack for any relevant QA tests. 
+14. Forward-port any charts, if needed, to newer branch lines. 
+15. Update Confluence Table. 
 
 ##### Steps needed on specific conditions
 1. Only for the **latest active release branch**
     - Wait for the completion of [git-pages workflow](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/git-pages.yaml)
-    - If it fails, there will be a warning on slack. (troubleshoot info on the notes for the step below) 
+    - If it fails, Slack will be warned. *(troubleshoot info on the notes for the step below)*
 2. Only for **Rancher Minor Version Updates** (i.e,. rancher v2.`X` to a new rancher v2.`X+1`)
     - If you created a new branch line and it is the first time you have released it. (e.g., `release-v2.11` for release cycle `2.11.0`)
     - Update the feature charts https://github.com/rancher/charts/settings/pages to the new release branch. This is where the icons rancher/rancher are loaded from and the main `index.yaml` feed is loaded for helm CLI like helm repo add rancher-charts `charts.rancher.io`. 
-      - It shouldn't affect the actual rancher-tagged releases as those are pinned to specific release branches.
+      - It shouldn't affect the rancher-tagged releases, as those are pinned to specific release branches.
 
-> Troubleshoot: Once you modify to switch the branch from the prior release branch (i.e. release-v2.6) to the new release branch (i.e. release-v2.7), you may need to file an empty commit PR like https://github.com/rancher/charts/pull/2220 to have Github Pages pick it up and deploy the latest index. yaml. On making these changes, ensure the contents of [charts.rancher.io/index.yaml](http://charts.rancher.io/index.yaml) matches the current index.yaml in the release-v2.7 branch.
+> Troubleshoot: Once you modify to switch the branch from the prior release branch (i.e., release-v2.6) to the new release branch (i.e., release-v2.7), you may need to file an empty commit PR like https://github.com/rancher/charts/pull/2220 to have Github Pages pick it up and deploy the latest `index.yaml`. Upon making these changes, ensure the current index matches the contents of [charts.rancher.io/index.yaml](http://charts.rancher.io/index.yaml) in the release-v2.7 branch.
 
 
 
