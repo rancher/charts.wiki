@@ -157,3 +157,8 @@ What you should keep in mind for releasing charts:
 
 ##### Chart.yaml and index.yaml
 - The `index.yaml` file has an entry for your new chart version.
+- The `index.yaml` entries for each chart matches the `Chart.yaml` for each chart.
+- Each chart has ALL required annotations
+  - kube-version annotation
+  - rancher-version annotation
+  - permits-os annotation (indicates Windows and/or Linux)
