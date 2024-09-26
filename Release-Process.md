@@ -73,14 +73,14 @@ upstream        https://github.com/rancher/charts (push)
    - You should see an [extra commit](https://github.com/rancher/charts/pull/4486/commits/d92d7625fb328025da979b3b6956bceb7b5731ff) after the jobs finish that was automatically created from the [Generate-Regsync-Config workflow build job](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/regsync-config.yaml#L60).
 11. `Merge!` This will release the charts. 
 12. Wait for the git mirror to synchronize and propagate the changes. (more info at section: X)
-13. Notify the company on Slack for any relevant QA tests. 
+13. Notify the company of any relevant QA tests. 
 14. Forward-port any charts, if needed, to newer branch lines. see: [#Forward-porting charts](#forward-porting-charts)
 15. Update Confluence Table. 
 
 ##### Steps needed on specific conditions
 1. Only for the **latest active release branch**
     - Wait for the completion of [git-pages workflow](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/git-pages.yaml)
-    - If it fails, Slack will be warned. *(troubleshoot info on the notes for the step below)*
+    - If it fails, there is a warning automation. *(troubleshoot info on the notes for the step below)*
 2. Only for **Rancher Minor Version Updates** (i.e,. rancher v2.`X` to a new rancher v2.`X+1`)
     - If you created a new branch line and it is the first time you have released it. (e.g., `release-v2.11` for release cycle `2.11.0`)
     - Update the feature charts https://github.com/rancher/charts/settings/pages to the new release branch. This is where the icons rancher/rancher are loaded from and the main `index.yaml` feed is loaded for helm CLI like helm repo add rancher-charts `charts.rancher.io`. 
@@ -112,13 +112,13 @@ The steps below work under the assumption your rancher/charts fork is:
 4. Run validation scripts and fill up the checklist (see Validation Scripts section below for instructions)
 5. Request a review from a rancher/charts committer (anyone who can review)
 6. The reviewer must approve only after all checks have been done and verified. This is because, once approval is given on the PR, the regsync Github Action will start the syncing of images to the Prime registry. [Link](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13)
-7. After the GitHub Action is completed and the CI check is green, the PR can be merged by anyone who has permission to merge.
-8. Notify your manager and QA in the #team-rancher-release-coordination Slack channel (or any relevant channel) that the charts have been released for QA to start their post-charts release Apps & Marketplace validation
+7. After the GitHub Action is completed and the CI check is green, anyone who has permission to merge can merge the PR.
+8. Notify your manager and QA in the rancher release coordination channel (or any relevant channel) that the charts have been released for QA to start their post-charts release Apps & Marketplace validation
 9. Empty the release.yaml in the release-* branch and do the sync up.
 10. Complete post-release cleanup and sync (see section below for post-release cleanup steps)
 11. Forward-port any charts that need to be forward-ported to newer version lines (see the section below for chart forward-porting steps)
 12. Change the branch references in rancher/rancher from dev to release like this PR https://github.com/rancher/rancher/pull/42952
-13. Update the latest versions into the table and also any net new charts and their latest versions in the Matrix table like in the Apps & Marketplace  section of [Rancher Manager v2.7.6](https://confluence.suse.com/display/PM/Rancher+Manager+v2.7.6)
+13. Update the latest versions into the table and also any new net charts and their latest versions in the Matrix table like in the Apps & Marketplace  section of [Rancher Manager v2.7.6](https://confluence.suse.com/display/PM/Rancher+Manager+v2.7.6)
 14. Update dates of the Mapps responsible tasks in the release Checklist page of confluence like [v2.7.7 Release Coordination Master Page](https://confluence.suse.com/display/EN/v2.7.7+Release+Coordination+Master+Page)
 [Only for Minor Versions](https://confluence.suse.com/pages/createpage.action?spaceKey=RMI&title=Only+for+Minor+Versions&linkCreation=true&fromPageId=1170768646):
 15. Update the feature charts https://github.com/rancher/charts/settings/pages to the new release branch. This is where the icons rancher/rancher are loaded from and the main index.yaml feed is loaded for helm CLI like helm repo add rancher-charts charts.rancher.io. It shouldn't affect the actual rancher-tagged releases as those are pinned to specific release branches.
@@ -132,15 +132,15 @@ The steps below work under the assumption your rancher/charts fork is:
 5. Add the release validation checklist to the PR description
 6. Run validation scripts and fill up the checklist (see Validation Scripts section below for instructions)
 7. Request a review from a rancher/charts committer (anyone who is able to review)
-8. The reviewer must approve only after all checks have been done and verified. This is because, once approval is given on the PR, the regsync Github Action will start the syncing of images to the Prime registry. [Link](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13)
+8. The reviewer must approve only after all checks have been done and verified. This is because once approval is given on the PR, the regsync Github Action will start the syncing of images to the Prime registry. [Link](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13)
 9. After the GitHub Action is completed and the CI check is green, the PR can be merged by anyone who has permission to merge.
 10. Repeat steps 1 through 10 until all batches have been merged.
-11. Notify your manager and QA in the #team-rancher-release-coordination Slack channel (or any relevant channel) the charts have been released in order for QA to start their post charts release Apps & Marketplace validation
+11. Notify your manager and QA in the rancher release coordination the charts have been released in order for QA to start their post charts release Apps & Marketplace validation
 12. Empty the release.yaml in the release-* branch and do the sync up.
 13. Complete post-release cleanup and sync (see section below for post-release cleanup steps)
 14. Forward-port any charts that need to be forward-ported to newer version lines (see section below for chart forward-porting steps)
 15. Change the branch references in rancher/rancher from dev to release like this PR https://github.com/rancher/rancher/pull/42952
-16. Update latest versions into the table and also any net new charts and their latest versions in the Matrix table like in Apps & Marketplace  section of [Rancher Manager v2.7.6](https://confluence.suse.com/display/PM/Rancher+Manager+v2.7.6)
+16. Update latest versions into the table and also any new net charts and their latest versions in the Matrix table like in Apps & Marketplace  section of [Rancher Manager v2.7.6](https://confluence.suse.com/display/PM/Rancher+Manager+v2.7.6)
 17. Update dates of the Mapps responsible tasks in the release Checklist page of confluence like [v2.7.7 Release Coordination Master Page](https://confluence.suse.com/display/EN/v2.7.7+Release+Coordination+Master+Page)
 18. [Only for Minor Versions](https://confluence.suse.com/pages/createpage.action?spaceKey=RMI&title=Only+for+Minor+Versions&linkCreation=true&fromPageId=1170768646):
 Update the feature charts https://github.com/rancher/charts/settings/pages to the new release branch. This is where the icons rancher/rancher are loaded from and the main index.yaml feed is loaded for helm CLI like helm repo add rancher-charts [charts.rancher.io](http://charts.rancher.io/). It shouldn't affect the actual rancher-tagged releases as those are pinned to specific release branches.
