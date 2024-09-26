@@ -66,7 +66,7 @@ upstream        https://github.com/rancher/charts (push)
    - At your local repository, execute: [#Release validation and validation scripts section](#release-validation-and-validation-scripts)
 8. Ask for a review. **The reviewer must only approve after all jobs are complete.**
 9. After having one approval, 
-   - `ONLY AFTER ALL PREVIOUS JOBS ARE COMPLETE`: If you proceed and later a job fails you will have pushed a faulty image to the docker.hub.
+   - `ONLY AFTER ALL PREVIOUS JOBS ARE COMPLETE`: If you proceed and a job fails later, you will have pushed a faulty image to the Prime registry!
    - **add** the `regsync-ready` label to the Pull Request.
    - The [regsync GitHub action](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13) will start to sync the images to the Prime registry.
 10. Wait for all GitHub Actions jobs to be completed again.
