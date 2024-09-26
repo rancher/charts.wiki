@@ -1,5 +1,5 @@
 ## Responsibilities 
-The Release Team is currently responsible for the long-term maintenance of our primary chart repositories (such as rancher/charts and rancher/system charts).
+The Release Team is currently responsible for the long-term maintenance of our primary chart repositories (such as `rancher/charts` and `rancher/system charts`).
 
 #### Chart Maintenance
 1. `(Existing charts only)`: Chart owners are responsible for the overall maintenance and PR reviews associated with the charts they own. 
