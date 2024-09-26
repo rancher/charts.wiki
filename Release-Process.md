@@ -65,7 +65,9 @@ upstream        https://github.com/rancher/charts (push)
    - Wait for all GitHub Actions jobs to complete. 
    - At your local repository, execute: [#Release validation and validation scripts section](#release-validation-and-validation-scripts)
 8. Ask for a review. **The reviewer must only approve after all jobs are complete.**
-9. After having one approval, **add** the `regsync-ready` label to the Pull Request.
+9. After having one approval, 
+   - `ONLY AFTER ALL PREVIOUS JOBS ARE COMPLETE`
+   - **add** the `regsync-ready` label to the Pull Request.
    - The [regsync GitHub action](https://github.com/rancher/charts/blob/dev-v2.7/.github/workflows/regsync-config.yaml#L13) will start to sync the images to the Prime registry.
 10. Wait for all GitHub Actions jobs to be completed again.
    - You should see an [extra commit](https://github.com/rancher/charts/pull/4486/commits/d92d7625fb328025da979b3b6956bceb7b5731ff) after the jobs finish that was automatically created from the [Generate-Regsync-Config workflow build job](https://github.com/rancher/charts/blob/release-v2.9/.github/workflows/regsync-config.yaml#L60).
