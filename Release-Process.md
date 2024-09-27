@@ -173,7 +173,9 @@ If the versioning scheme changes, i.e from 2.x.x to 102.x.x, do not forget to no
 4. If any of the released charts are not in the dev branch: Run make validate to regenerate release.yaml. The validation is expected to fail and generate a new release.yaml if there are any new charts in dev-v2.x; commit the changes made to release.yaml and the next make validate run should pass. If it fails before a new release.yaml is generated, it is likely that something went wrong during the merge of release into dev.
 5. Open the PR with the changes to the upstream dev-v* branch
 6. After getting the approvals, merge it without the squash option.
-   - **Important**: `Merging without the squash option` is the only way to create the merge commit, so that the release-v* branch is in sync with its respective dev-v* branch.
+   - **Important**: Do not `Squash and Commit`
+   - Do: `Create a merge commit`
+   - is the only way to create the merge commit, so that the release-v* branch is in sync with its respective dev-v* branch.
 You will enable under your GH Repo settings the option: Allow merge commits 
 Execute the merge and disable again the option.
 
