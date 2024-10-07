@@ -11,6 +11,17 @@ In a nutshell:
 - release-v2.8 hold chart versions for Rancher: (2.6; 2.7; 2.8)
 - release-v2.9 hold chart versions for Rancher: (2.7; 2.8; 2.9)
 
+
+
+```mermaid
+graph TD;
+    A[Start] --> B{Is it working?};
+    B -- Yes --> C[Great!];
+    B -- No --> D[Try again];
+    D --> B;
+
+
+
 --- 
 
 ## How to resolve patch failures
