@@ -12,7 +12,7 @@
 
 `make charts`: Runs `make prepare` and then exports your charts to `assets/` and `charts/` and generates or updates your `index.yaml`. Supports `PACKAGE=<packagePrefix>` as defined above.
 
-Please see [`docs/developing.md`](developing.md) for more information on how to use these commands in a normal developer workflow.
+Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands in a normal developer workflow.
 
 ### Assets, Chart, and Index Commands
 
@@ -22,13 +22,13 @@ Please see [`docs/developing.md`](developing.md) for more information on how to 
 
 `make zip`: Reconstructs archives in the `assets` directory based on the current contents in `charts` and updates the `charts/` contents based on the packaged archive(s). Can be scoped to specific charts via specifying `CHART={chart}` or `CHART={chart}/{version}`. Runs `make index` after reconstruction.
 
-Please see [`docs/developing.md`](developing.md) for more information on how to use these commands to modify released charts.
+Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands to modify released charts.
 
 ### CI Commands
 
 `make validate`: Checks whether all generated assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) are up-to-date. If `validate.url` and `validate.branch` are provided in the configuration.yaml, it will also ensure that any additional changes introduced only modify chart or package versions specified in the `release.yaml`; otherwise it will output the expected `release.yaml` based on assets it detected changes in.
 
-Please see [`docs/validation.md`](validation.md) for more information on how CI is performed.
+Please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation) for more information on how CI is performed.
 
 ### Docs and Scripts Commands
 
@@ -42,9 +42,6 @@ Please see [`docs/validation.md`](validation.md) for more information on how CI 
 
 `make standardize`: Takes an arbitrary Helm repository (defined as any repository with a set of Helm charts under `charts/`) and standardizes it to the expected repository structure of these scripts.
 
-`make clean-cache`: Deletes `.charts-build-scripts/.cache`. Only used if `export USE_CACHE=1` is set, which indicates that you are using the experimental caching feature introduced in v0.3.0 of the scripts. Please see [`docs/experimental.md`](experimental.md) for more information.
-
-`BRANCH_VERSION="<2.X>" CHART="<some_chart>" DEBUG="<true || false>" make enforce-lifecycle`: Lists all assets versions and then starts to remove older versions with `make remove` enforcing the rules defined at: [New Assets Lifecycle](../README.md#new-assets-lifecycle).
-If run without specifying `CHART=`, will enforce lifecycle rules in all charts.
+`make clean-cache`: Deletes `.charts-build-scripts/.cache`. Only used if `export USE_CACHE=1` is set, which indicates that you are using the experimental caching feature introduced in v0.3.0 of the scripts. Please see [5-Experimental](https://github.com/rancher/charts/wiki/5%E2%80%90Experimental) for more information.
 
 `BRANCH_VERSION="<2.x>" CHART="<some_chart>" make lifecycle-status`: Analyzes the state of the current branch, analyzes the state of the official development and production branches for the given branch version, saves everything to logs on `logs/` folder.
