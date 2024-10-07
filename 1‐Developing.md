@@ -12,7 +12,7 @@ mkdir -p packages/${PACKAGE}
 touch packages/${PACKAGE}/package.yaml
 ```
 
-Once the `packages/${PACKAGE}/package.yaml` file has been created, you must fill it in. A full explanation of the expected fields in the `package.yaml` can be found under [2-Packages](https://github.com/rancher/charts/wiki/2-Packages); however, here are some simple standard configurations you can use:
+Once the `packages/${PACKAGE}/package.yaml` file has been created, you must fill it in. A full explanation of the expected fields in the `package.yaml` can be found under [2-Packages](https://github.com/rancher/charts/wiki/2%E2%80%90Packages); however, here are some simple standard configurations you can use:
 
 ##### Local Chart
 
