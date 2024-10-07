@@ -73,7 +73,7 @@ If you need to make additional changes after testing, repeat steps 2-6.
 
 If your repository is configured to use upstream validation (e.g., check if `validation.url` and `validation.branch` is specified in the root `configuration.yaml`), you will also need to add this new chart's name and version to the `release.yaml` or else you will fail CI. If you run `make validate` locally, it will automatically generate this file for you.
 
-For more information on how to do this or why this is required, please see [4-Validation](https://github.com/rancher/charts/wiki/4-Validation).
+For more information on how to do this or why this is required, please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation).
 
 Otherwise, you are ready to make a PR!
 
@@ -105,7 +105,7 @@ You are ready to make a PR!
 
 ### Known Issue: Making Changes to the Version of an Existing Package
 
-If you are working with a repository using `charts-build-scripts` that uses remote validation (e.g. `validate.url` and `validate.branch` are provided in the `configuration.yaml`) and you are making a change that would modify the version of an existing package (e.g. replacing a version like `0.1.2-rc3` with `0.1.2-rc4`), please see the section `Modifying Chart Versions That Exist In Upstream` within [4-Validation](https://github.com/rancher/charts/wiki/4-Validation) for how to ensure CI still passes after making your change.
+If you are working with a repository using `charts-build-scripts` that uses remote validation (e.g. `validate.url` and `validate.branch` are provided in the `configuration.yaml`) and you are making a change that would modify the version of an existing package (e.g. replacing a version like `0.1.2-rc3` with `0.1.2-rc4`), please see the section `Modifying Chart Versions That Exist In Upstream` within [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation) for how to ensure CI still passes after making your change.
 
 
 ---
@@ -167,7 +167,7 @@ mkdir -p packages/${PACKAGE}/generated-changes/dependencies/${SUBCHART}
 touch packages/${PACKAGE}/generated-changes/dependencies/${SUBCHART}/dependency.yaml
 ```
 
-Once the `dependency.yaml` file has been created, you will need to fill it in. The `dependency.yaml` supports a **subset** of `package.yaml` fields (namely, those associated with `UpstreamOptions`; i.e. you can specify local charts, GitHub Repositories, or Chart Archives). More information on UpstreamOptions can be found in [2-Packages](https://github.com/rancher/charts/wiki/2-Packages).
+Once the `dependency.yaml` file has been created, you will need to fill it in. The `dependency.yaml` supports a **subset** of `package.yaml` fields (namely, those associated with `UpstreamOptions`; i.e. you can specify local charts, GitHub Repositories, or Chart Archives). More information on UpstreamOptions can be found in [2-Packages](https://github.com/rancher/charts/wiki/2%E2%80%90Packages).
 
 Once declared, `make prepare` will automatically pull in your dependency under `packages/${PACKAGE}/charts/charts` and add a corresponding entry to the `packages/${PACKAGE}/charts/Chart.yaml` (or `requirement.yaml`, for Helm charts using the older `apiVersion: v1`). You will also be able to patch your dependency from there as if it was part of the original main chart.
 
@@ -203,7 +203,7 @@ If a chart version that you want to make changes to has already been released (i
 
 In addition, if your repository is configured to use upstream validation (e.g. check if `validation.url` and `validation.branch` is specified in the root `configuration.yaml`), you will also need to add this modified chart's name and version to the `release.yaml` or else you will fail CI. If you run `make validate` locally, it will automatically generate this file for you.
 
-For more information on how to do this or why this is required, please see [4-Validation](https://github.com/rancher/charts/wiki/4-Validation).
+For more information on how to do this or why this is required, please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation).
 
 Otherwise, you are ready to make a PR!
 
