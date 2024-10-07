@@ -86,6 +86,8 @@ General guidelines when releasing a new version of a user-facing chart:
 
     - Each Rancher minor version has its dedicated chart release branch (e.g. `release-v2.5`, `release-v2.6`, etc.), so a chart designed for Rancher `2.6.x` will never be available or show up in Rancher `2.5.x`; therefore, we do not need to worry about setting a lower bound of `> 2.5.99-0` on all charts.
 
+---
+
 #### Supporting Images in Airgap
 
 Currently, the scripts used to generate the `rancher-images.txt` (used for mirroring a private registry in a air-gapped Rancher setup) rely on `values.yaml` files in charts that nest all image repository and tags used by the Helm chart under `repository` and `tag` fields.
@@ -125,7 +127,9 @@ images:
     tag: 1.7.4
 ```
 
-#### Pull Request rules
+---
+
+#### Pull Requests Best-Practices
 
 Please create your Pull Request title following this rule:
 
