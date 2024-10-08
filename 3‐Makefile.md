@@ -2,7 +2,7 @@
 
 `make pull-scripts`: Pulls in the version of the `charts-build-scripts` indicated in scripts.
 
-### Package Commands
+## Package Commands
 
 | Command      | Action       | Options      |
 |--------------|--------------|--------------|
@@ -23,13 +23,21 @@ Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Devel
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands to modify released charts.
 
-### CI Commands
+## CI Commands
 | Command      | Action       | Options      |
 |--------------|--------------|--------------|
 | `make validate` | - Checks whether all generated assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) are up-to-date. <br> - If `validate.url` and `validate.branch` are provided in the configuration.yaml, it will also ensure that any additional changes introduced only modify chart or package versions specified in the `release.yaml`; <br> - otherwise it will output the expected `release.yaml` based on assets it detected changes in. ||
-
+| `make validate-release-charts` | Used by CI, run the necessary validations for a chart to be released. | - `--branch="release-v2.y" BRANCH="release-v2.y"` <br> - `--gh_token=****** GH_TOKEN=****` <br> - `--pr_number=1234 PR_NUMBER=1234` <br> - `--skip` |
+| `make compare-index-files` | Compare the index.yaml between the git repository and charts.rancher.io after a release is done | |
 
 Please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation) for more information on how CI is performed.
+
+
+## Release Commands
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make lifecycle-status` | Analyzes the state of the current branch, analyzes the state of the official development and production branches for the given branch version, saves everything to logs on `logs/` folder. | `BRANCH_VERSION="<2.x>" CHART="<some_chart>"` |
+| `make release` | Execute the release script to release chart from the `dev-v2.*` to the `release-v2.*` branch by updating/inserting in the `index.yaml` and copy/pasting the assets/<target_chart> and charts/<target_chart> folders. | - `--branch-version="2.*" BRANCH_VERSION="2.*"`<br> - `--fork="<fork_URL>" FORK="<fokr_URL>"`<br> - `--chart="<chart_name>" CHART="<chart_name>"`<br>- `--version="<chart_version>" VERSION="<chart_version>"` <br>|
 
 ### Docs and Scripts Commands
 | Command      | Action       | Options      |
