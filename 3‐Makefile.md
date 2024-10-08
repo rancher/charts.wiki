@@ -24,23 +24,23 @@ Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Devel
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands to modify released charts.
 
 ### CI Commands
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make validate` | - Checks whether all generated assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) are up-to-date. <br> - If `validate.url` and `validate.branch` are provided in the configuration.yaml, it will also ensure that any additional changes introduced only modify chart or package versions specified in the `release.yaml`; <br> - otherwise it will output the expected `release.yaml` based on assets it detected changes in. ||
 
-`make validate`: Checks whether all generated assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) are up-to-date. If `validate.url` and `validate.branch` are provided in the configuration.yaml, it will also ensure that any additional changes introduced only modify chart or package versions specified in the `release.yaml`; otherwise it will output the expected `release.yaml` based on assets it detected changes in.
 
 Please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation) for more information on how CI is performed.
 
 ### Docs and Scripts Commands
-
-`make template`: Updates the current directory by applying the configuration.yaml on [upstream Go templates](https://github.com/rancher/charts-build-scripts/tree/master/templates/template) to pull in the most up-to-date docs, scripts, etc. from [rancher/charts-build-scripts](https://github.com/rancher/charts-build-scripts).
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make template` | Updates the current directory by applying the configuration.yaml on [upstream Go templates](https://github.com/rancher/charts-build-scripts/tree/master/templates/template) to pull in the most up-to-date docs, scripts, etc. from [rancher/charts-build-scripts](https://github.com/rancher/charts-build-scripts). | |
 
 ### Advanced Commands
-
-`make list`: Prints the list of all packages tracked in the current repository and recognized by the scripts. `export PORCELAIN=1` allows you to specify that the output of this command should be script-friendly.
-
-`make unzip`: Reconstructs all charts in the `charts` directory based on the current contents in `assets`. Can be scoped to specific charts via specifying `ASSET=<asset>` or `ASSET=<asset}>/<chart>-<version>.tgz`. Runs `make index` after reconstruction.
-
-`make standardize`: Takes an arbitrary Helm repository (defined as any repository with a set of Helm charts under `charts/`) and standardizes it to the expected repository structure of these scripts.
-
-`make clean-cache`: Deletes `.charts-build-scripts/.cache`. Only used if `export USE_CACHE=1` is set, which indicates that you are using the experimental caching feature introduced in v0.3.0 of the scripts. Please see [5-Experimental](https://github.com/rancher/charts/wiki/5%E2%80%90Experimental) for more information.
-
-`BRANCH_VERSION="<2.x>" CHART="<some_chart>" make lifecycle-status`: Analyzes the state of the current branch, analyzes the state of the official development and production branches for the given branch version, saves everything to logs on `logs/` folder.
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make list` | Prints the list of all packages tracked in the current repository and recognized by the scripts. | `export PORCELAIN=1` allows you to specify that the output of this command should be script-friendly.|
+| `make unzip` | Reconstructs all charts in the `charts` directory based on the current contents in `assets`. | Can be scoped to specific charts via specifying `ASSET=<asset>` or `ASSET=<asset}>/<chart>-<version>.tgz`. Runs `make index` after reconstruction. | 
+| `make standardize` | Takes an arbitrary Helm repository (defined as any repository with a set of Helm charts under `charts/`) and standardizes it to the expected repository structure of these scripts.||
+| `make clean-cache` | Deletes `.charts-build-scripts/.cache`. | - Only used if `export USE_CACHE=1` is set, which indicates that you are using the experimental caching feature introduced in v0.3.0 of the scripts. <br> - Please see [5-Experimental](https://github.com/rancher/charts/wiki/5%E2%80%90Experimental) for more information. |
+| `make lifecycle-status` | Analyzes the state of the current branch, analyzes the state of the official development and production branches for the given branch version, saves everything to logs on `logs/` folder. | `BRANCH_VERSION="<2.x>" CHART="<some_chart>"` |
