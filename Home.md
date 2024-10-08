@@ -47,7 +47,7 @@ flowchart LR;
     direction TB
     subgraph A[Chart owners]
         direction LR
-        A1[Develop on dev-v2.* branch] --- A2[Raise PR && merge] ---  A3[Ask for a QA sign-off]
+        A1[Develop on dev-v2.* branch] --- A2[Raise PR; owners review && merge] ---  A3[Ask for a QA sign-off]
     end
     subgraph B[Release Team]
         direction LR
