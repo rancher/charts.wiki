@@ -2,6 +2,8 @@
 
 `make pull-scripts`: Pulls in the version of the `charts-build-scripts` indicated in scripts.
 
+---
+
 ## Package Commands
 
 | Command      | Action       | Options      |
@@ -13,7 +15,9 @@
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands in a normal developer workflow.
 
-### Assets, Chart, and Index Commands
+---
+
+## Assets, Chart, and Index Commands
 
 | Command      | Action       | Options      |
 |--------------|--------------|--------------|
@@ -22,6 +26,8 @@ Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Devel
 | `make zip` | Reconstruct archives in the `assets` directory based on the current contents in `charts` and update the `charts/` contents based on the packaged archive(s). | Can be scoped to specific charts via specifying `CHART={chart}` or `CHART={chart}/{version}`. Runs `make index` after reconstruction. |
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands to modify released charts.
+
+---
 
 ## CI Commands
 | Command      | Action       | Options      |
@@ -32,6 +38,7 @@ Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Devel
 
 Please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Validation) for more information on how CI is performed.
 
+---
 
 ## Release Commands
 | Command      | Action       | Options      |
@@ -39,12 +46,16 @@ Please see [4-Validation](https://github.com/rancher/charts/wiki/4%E2%80%90Valid
 | `make lifecycle-status` | Analyzes the state of the current branch, analyzes the state of the official development and production branches for the given branch version, saves everything to logs on `logs/` folder. | `BRANCH_VERSION="<2.x>" CHART="<some_chart>"` |
 | `make release` | Execute the release script to release chart from the `dev-v2.*` to the `release-v2.*` branch by updating/inserting in the `index.yaml` and copy/pasting the assets/<target_chart> and charts/<target_chart> folders. | - `--branch-version="2.*" BRANCH_VERSION="2.*"`<br> - `--fork="<fork_URL>" FORK="<fokr_URL>"`<br> - `--chart="<chart_name>" CHART="<chart_name>"`<br>- `--version="<chart_version>" VERSION="<chart_version>"` <br>|
 
-### Docs and Scripts Commands
+---
+
+## Docs and Scripts Commands
 | Command      | Action       | Options      |
 |--------------|--------------|--------------|
 | `make template` | Updates the current directory by applying the configuration.yaml on [upstream Go templates](https://github.com/rancher/charts-build-scripts/tree/master/templates/template) to pull in the most up-to-date docs, scripts, etc. from [rancher/charts-build-scripts](https://github.com/rancher/charts-build-scripts). | |
 
-### Advanced Commands
+---
+
+## Advanced Commands
 | Command      | Action       | Options      |
 |--------------|--------------|--------------|
 | `make list` | Prints the list of all packages tracked in the current repository and recognized by the scripts. | `export PORCELAIN=1` allows you to specify that the output of this command should be script-friendly.|
