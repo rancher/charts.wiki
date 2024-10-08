@@ -4,13 +4,12 @@
 
 ### Package Commands
 
-`make prepare`: Pulls in your charts from upstream and creates a basic `generated-changes/` directory with your dependencies from upstream. By default, this prepares every `Package` in your repository, but it can be scoped by providing `PACKAGE=<packagePrefix>`, where `packagePrefix` can either be 1) the exact folder in which a `package.yaml` resides in `packages/` or 2) a directory that contains multiple directories with `package.yaml` files; in the latter case, all packages in that prefix will be prepared. *If you are working with a local chart with no dependencies, this command does nothing.*
-
-`make patch`: Updates your `generated-changes/` to reflect the difference between upstream and the current working directory of your branch (note: this command should only be run after `make prepare`). Unlike `make prepare`, `PACKAGE=<packagePrefix>` must point to an exact folder in which a `package.yaml` resides in `packages/`. *If you are working with a local chart with no dependencies, this command does nothing.*
-
-`make clean`: Cleans up all the working directories of charts to get your repository ready for a PR. Supports `PACKAGE=<packagePrefix>` as defined above. *If you are working with a local chart with no dependencies, this command does nothing.*
-
-`make charts`: Runs `make prepare` and then exports your charts to `assets/` and `charts/` and generates or updates your `index.yaml`. Supports `PACKAGE=<packagePrefix>` as defined above.
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make prepare` | - Pulls in your charts from upstream and creates a basic `generated-changes/` directory with your dependencies from upstream. <br> - Default: prepares every `Package` in your repository | Scope it by providing `PACKAGE=<packagePrefix>`, where `packagePrefix` can either be: <br> 1. the exact folder in which a `package.yaml` resides in `packages/` <br> 2. a directory that contains multiple directories with `package.yaml` files; in the latter case, all packages in that prefix will be prepared. <br> 3. *If you are working with a local chart with no dependencies, this command does nothing.* |
+| `make patch` | Updates your `generated-changes/` to reflect the difference between upstream and the current working directory of your branch (note: this command should only be run after `make prepare`).| - Unlike `make prepare`, `PACKAGE=<packagePrefix>` must point to an exact folder in which a `package.yaml` resides in `packages/`. <br> - *If you are working with a local chart with no dependencies, this command does nothing.*|
+| `make clean` | Cleans up all the working directories of charts to get your repository ready for a PR. | - Supports `PACKAGE=<packagePrefix>` as defined above. <br> - *If you are working with a local chart with no dependencies, this command does nothing.*|
+| `make charts` | Runs `make prepare` and then exports your charts to `assets/` and `charts/` and generates or updates your `index.yaml`. |Supports `PACKAGE=<packagePrefix>` as defined above. |
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands in a normal developer workflow.
 
