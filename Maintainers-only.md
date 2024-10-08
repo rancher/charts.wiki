@@ -11,33 +11,32 @@ In a nutshell:
 - release-v2.8 hold chart versions for Rancher: (2.6; 2.7; 2.8)
 - release-v2.9 hold chart versions for Rancher: (2.7; 2.8; 2.9)
 
+
 ```mermaid
 
-flowchart TB;
-  subgraph BigBox[Lifecycle]
+flowchart LR;
+  subgraph BigBox[Assets Lifecycle]
     direction LR
     subgraph A[release-v2.7]
         direction LR
-        A1[feature-1]
-        A2[feature-2]
-        A3[feature-3]
+        A1[10.1.2] --- A2[100.0.0+up0.0.0] ---  A3[102.0.0+up0.0.0]
     end
     subgraph B[release-v2.8]
         direction LR
-        B1[feature-1]
-        B2[feature-2]
-        B3[feature-3]
+        B1[100.0.0+up0.0.0] --- B2[102.0.0+up0.0.0] --- B3[103.0.0+up0.0.0]
     end
     subgraph C[release-v2.9]
         direction LR
-        C1[feature-1]
-        C2[feature-2]
-        C3[feature-3]
+        C1[102.0.0+up0.0.0] --- C2[103.0.0+up0.0.0] --- C3[104.0.0+up0.0.0]
     end
-    A --> B --> C;
+    A2 -.-> B1
+    A3 -.-> B2
+    B2 -.-> C1
+    B3 -.-> C2
   end
-```
 
+```
+```
 
 --- 
 
