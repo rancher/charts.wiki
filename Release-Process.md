@@ -18,6 +18,47 @@ The Release Team is currently responsible for the long-term maintenance of our p
 
 ---
 
+### Assets Lifecycle
+
+Starting on `17/May/2024` there is a new asset lifecycle in place.
+
+We will keep only the relevant assets in the corresponding branch.
+
+This means a cycle of always 3 active branches, with each branch always holding up to 2 previous versions before it.
+
+In a nutshell:
+- release-v2.7 hold chart versions for Rancher: (2.5; 2.6; 2.7)
+- release-v2.8 hold chart versions for Rancher: (2.6; 2.7; 2.8)
+- release-v2.9 hold chart versions for Rancher: (2.7; 2.8; 2.9)
+
+
+```mermaid
+
+flowchart LR;
+  subgraph BigBox[Assets Lifecycle]
+    direction LR
+    subgraph A[release-v2.7]
+        direction LR
+        A1[10.1.2] --- A2[100.0.0+up0.0.0] ---  A3[102.0.0+up0.0.0]
+    end
+    subgraph B[release-v2.8]
+        direction LR
+        B1[100.0.0+up0.0.0] --- B2[102.0.0+up0.0.0] --- B3[103.0.0+up0.0.0]
+    end
+    subgraph C[release-v2.9]
+        direction LR
+        C1[102.0.0+up0.0.0] --- C2[103.0.0+up0.0.0] --- C3[104.0.0+up0.0.0]
+    end
+    A2 -.-> B1
+    A3 -.-> B2
+    B2 -.-> C1
+    B3 -.-> C2
+  end
+
+```
+
+--- 
+
 # New Rancher Charts Release Process
 
 Only for branch lines `>= 2.9` (i.e., `release-v2.9`; `release-v2.10`; etc...)
