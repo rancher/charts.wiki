@@ -15,11 +15,11 @@ Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Devel
 
 ### Assets, Chart, and Index Commands
 
-`make index`: Reconstructs the `index.yaml` based on the existing charts. Used by `make charts` and `make validate` under the hood.
-
-`make remove`: Removes the asset and chart associated with a provided chart version. Performs the equivalent of an `rm -rf` on the provided `CHART=<chart>` and `VERSION=<version>` entries and runs `make index`.
-
-`make zip`: Reconstructs archives in the `assets` directory based on the current contents in `charts` and updates the `charts/` contents based on the packaged archive(s). Can be scoped to specific charts via specifying `CHART={chart}` or `CHART={chart}/{version}`. Runs `make index` after reconstruction.
+| Command      | Action       | Options      |
+|--------------|--------------|--------------|
+| `make index` | Reconstructs the `index.yaml` based on the existing charts. Used by `make charts` and `make validate` under the hood.||
+| `make remove` | Removes the asset and chart associated with a provided chart version. |Performs the equivalent of an `rm -rf` on the provided `CHART=<chart>` and `VERSION=<version>` entries and runs `make index`.|
+| `make zip` | Reconstruct archives in the `assets` directory based on the current contents in `charts` and update the `charts/` contents based on the packaged archive(s). | Can be scoped to specific charts via specifying `CHART={chart}` or `CHART={chart}/{version}`. Runs `make index` after reconstruction. |
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands to modify released charts.
 
