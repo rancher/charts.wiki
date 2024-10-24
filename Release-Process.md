@@ -261,3 +261,14 @@ Releasing system charts is simpler that other repositories, because it does not 
         - questions.yaml of monitoring chart previous to latest: https://github.com/rancher/system-charts/blob/dev-v2.7/charts/rancher-monitoring/v0.3.1/questions.yml
 3. Get sign off from QA to proceed with the release
 4. Merge PR (this step releases the charts)
+
+
+--- 
+
+We serve charts in 3 ways: 
+- https://github.com/rancher/charts `Github Repo`
+- https://git.rancher.io/charts `Main mirror`
+- charts.rancher.io `Alternative`
+
+Whenever we release charts on a specific branch (e.g., `2.8`), they are all updated at the same time. 
+When a new branch is added (e.g., `2.9`), a one-time-only process is required. 
