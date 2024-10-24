@@ -6,7 +6,7 @@ All Charts here are installable on Rancher Manager in the respective versions.
 We serve these charts to our clients in 3 ways: 
 - https://github.com/rancher/charts `Github Repo - normally used in development`
 - https://git.rancher.io/charts `Main mirror - production`
-- charts.rancher.io `Alternative Git Pages service`
+- https://charts.rancher.io `Alternative Git Pages service`
 
 --- 
 
