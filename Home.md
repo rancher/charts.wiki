@@ -1,3 +1,15 @@
+## Intro
+
+This is the repository for the Rancher Official Charts provided on the Rancher Manager MarketPlace for users.
+All Charts here are installable on Rancher Manager in the respective versions. 
+
+We serve these charts to our clients in 3 ways: 
+- https://github.com/rancher/charts `Github Repo - normally used in development`
+- https://git.rancher.io/charts `Main mirror - production`
+- charts.rancher.io `Alternative Git Pages service`
+
+--- 
+
 There is a CODEOWNERs file defining teams responsible by each chart:
 
 https://github.com/rancher/charts/blob/release-v2.9/.github/CODEOWNERS
