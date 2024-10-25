@@ -24,25 +24,37 @@ Current latest active release branch: `release-v2.9`
 
 All issues related to this repository must be created in the [`rancher/rancher`](https://github.com/rancher/rancher) repository.
 
-### Releases
+## Releases
 
 The release team currently handles the release process.
 
 Every month, we have the Rancher release cycle and, with it, the charts cycle.  
 
-Any chart owner can request an Out of Band Release (i.e., a chart release for a single chart out of the rancher release cycle).
-
-#### Batch Charts Release with Rancher Release process 
+### Batch Charts Release with Rancher Release process 
 
 1. The dates with the detailed process are communicated at `team-rancher-release-coordination`. 
 2. The chart owners merge their respective charts on the `dev-v2.*` branch. 
 3. The chart owners communicate to the Release Team once the chart is ready. 
 4. The release team will open the respective PRs to release the charts. 
 
+Any chart owner can request an Out of Band Release (i.e., a chart release for a single chart out of the rancher release cycle).
 
-#### Out-of-Band Release process
 
-1. The chart owners will request an Out-of-Band release scheduled at `team-rancher-release-coordination`. 
+
+
+### OOB - Out-of-Band Release process
+
+The issues for OOB releases will be created/tracked at: https:/github.com/rancher/ecm-distro-tools
+
+1. The chart owners will request an Out-of-Band release scheduled at `team-rancher-release-coordination` channel. 
+   - Owner must provide:
+```
+Charts and Date to be released:
+Specific versions to be released:
+- 10X.Y.Z+upa.b.c
+- 10X.Y.Z+upa.b.c
+```
+2. Release team will create the issue on `ecm-distro-tools` repository.
 2. The chart owners will provide the QA sign-off and have the charts merged at the `dev-v2.*` branch at the agreed date. 
 3. The release team will open the respective PRs to release the charts. 
 
