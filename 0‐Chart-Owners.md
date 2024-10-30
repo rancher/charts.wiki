@@ -8,6 +8,29 @@ Since this repository uses [`rancher/charts-build-scripts`](https://github.com/r
 2. Running `make charts` to automatically generate assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) based on the contents of `packages/`.
 3. [CI] Running `make validate` to ensure that all generated assets are up-to-date and ready to be merged.
 
+`TIP`:
+Specify the package on the `make prepare; make patch; make charts` so you avoid modifying any other in-development charts that is not your own. 
+
+e.g.,:
+```(bash)
+PACKAGE=rancher-webhook make prepare
+PACKAGE=rancher-webhook make patch
+make clean
+PACKAGE=rancher-webhook make charts
+```
+
+Or for working with specific versions see `rancher-istio` workflow example:
+```(bash)
+PACKAGE=rancher-istio/1.18/rancher-istio make prepare
+PACKAGE=rancher-istio/1.18/rancher-istio make patch
+make clean
+PACKAGE=rancher-istio/1.18/rancher-istio make charts
+```
+
+
+More info at: [3-Makefile](https://github.com/rancher/charts/wiki/3%E2%80%90Makefile)
+
+
 ---
 
 ### Adding Net-New dependencies to dev-2.x
