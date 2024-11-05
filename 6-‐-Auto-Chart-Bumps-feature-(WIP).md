@@ -122,11 +122,11 @@ This will correspond in the `package.yaml` file as:
 
 The repo prefix versions will be calculated: 
 - considering the configured branch in the `package.yaml`: `chartRepoBranch: <git_release_branch>`:
-   - this defined the Major version of the repo-prefix version (i.e., `105.`; `104.`... etc)
+   - this must be defined according to the Major version of the repo-prefix version (i.e., `105.`; `104.`... etc)
 - considering the target `dev-v2.X` branch in the `rancher/charts` repository. 
    - this must be defined according to the previous table considering the rancher and charts repository release lines.
 - considering the latest chart version present in the rancher/charts repository. 
-   - the latest chart version vs the to release chart version will be used to calculate if it is a:
+   - the latest chart version vs the to-release-chart-version will be used to calculate if it is a:
         - patch bump
         - minor bump
 
