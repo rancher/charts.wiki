@@ -27,14 +27,14 @@ flowchart LR;
 
 ---
 
-### Standards
+## Standards
 
 To use this feature, there are 3 defined standards the chart owner must adhere to:
 1. the `packages` folder and the `package.yaml file`.
 2. the upstream repository sub-directories.
 3. the branch versioning lifecycle.
 
-#### packages standard
+### packages
 
 For reference, see the following commits:
 - https://github.com/rancher/charts/pull/4685/commits/fecb596180539540fc13bb6af76c66fb9dd553d2
@@ -61,7 +61,7 @@ additionalCharts:
       addCRDValidationToMainChart: true
 ```
 
-#### upstream repository dir structure
+### upstream repository dir structure
 
 - `charts` folder
     - This must be the same folder for the chart files, in the upstream repository
@@ -79,7 +79,7 @@ additionalCharts:
     - This will be the sub-directory where the templates for the CRD will be saved after the bump.
     - `additionalCharts.crdOptions.crdDirectory: <crd_dir_where_templates_will_be_saved>`
 
-#### branch versioning lifecycle
+### branch versioning lifecycle
 
 - The upstream repository must have separated active release branches from the development branches. 
 - These branches will automatically trigger the `auto-chart-bump` whenever they merge a new PR. 
@@ -101,6 +101,15 @@ This will correspond in the `package.yaml` file as:
 
 
 --- 
+
+## How do you use this feature in your chart?
+
+1. Apply the described standards above (only open the PRs; wait to merge them).
+2. Schedule a specific support meeting with (Nicholas) from the release team. 
+3. Upon validation, merge the PRs. 
+4. The release team will execute 1 first manual execution.
+5. The release team will implement the automatic trigger.  
+
 
 ### How the versions are calculated? 
 
