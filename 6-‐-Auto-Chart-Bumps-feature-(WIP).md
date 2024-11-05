@@ -29,9 +29,10 @@ flowchart LR;
 
 ### Standards
 
-To use this feature, there are 2 defined standards the chart owner must adhere to:
+To use this feature, there are 3 defined standards the chart owner must adhere to:
 1. the `packages` folder and the `package.yaml file`.
 2. the upstream repository sub-directories.
+3. the branch versioning lifecycle.
 
 #### packages standard
 
@@ -49,13 +50,88 @@ url: https://github.com/<chart_git_repo_url>.git
 chartRepoBranch: <git_release_branch>
 subdirectory: <chart_folder_on_upstream_repository>
 additionalCharts:
-  - workingDir: <chart_crd_folder_on_upstream_repository>
+  - workingDir: <additional_chart_local_folder_for_executing_the_bump>(arbitrary)
     upstreamOptions:
       url: https://github.com/<chart_CRD_git_repo_url>.git
-      chartRepoBranch: <git_release_branch>
+      chartRepoBranch: <chart_active_release_branch>
       subdirectory: <chart_subddir_crd_folder_on_upstream_repository>
     crdOptions:
-      templateDirectory: <arbitrary_name_for_crd_template_dir>
-      crdDirectory: <arbitrary_name_for_crd_template_dir>
+      templateDirectory: <crd_local_template_dir_for_executing_the_bump>(arbitrary)
+      crdDirectory: <crd_dir_where_templates_will_be_saved>
       addCRDValidationToMainChart: true
 ```
+
+#### upstream repository dir structure
+
+- `charts` folder
+    - This must be the same folder for the chart files, in the upstream repository
+    - (rancher-cis-benchmark chart folder example)[https://github.com/rancher/cis-operator/tree/release/v1.3/chart]
+    - `subdirectory: <chart_folder_on_upstream_repository>` in the `package.yaml` file.
+
+
+- `crds` folder
+    - This must be the same folder for the crd templates, `if any` in the upstream repository
+    - (rancher-cis-benchmark crds folder example)[https://github.com/rancher/cis-operator/tree/release/v1.3/crds]
+    - `additionalCharts.upstreamOptions.subdirectory: <chart_subddir_crd_folder_on_upstream_repository>`
+
+
+- `crds templates` folder 
+    - This will be the sub-directory where the templates for the CRD will be saved after the bump.
+    - `additionalCharts.crdOptions.crdDirectory: <crd_dir_where_templates_will_be_saved>`
+
+#### branch versioning lifecycle
+
+- The upstream repository must have separated active release branches from the development branches. 
+- These branches will automatically trigger the `auto-chart-bump` whenever they merge a new PR. 
+- The upstream repository active release branches must correspond to the `rancher/rancher` and `rancher/charts` release lines.
+
+See the example for `rancher-cis-benchmark` chart:
+
+| rancher branch | charts branch | chart repo-prefix-version  | cis-operator branch |  cis-operator chart versions |
+|---             |---            |---                         |---                  |---                           |
+| `release/v2.8` | `dev-v2.8`    | `103.x.y+up`               | `release/v1.1`      |  `5.x.y`                     |
+| `release/v2.9` | `dev-v2.9`    | `104.x.y+up`               | `release/v1.2`      |  `6.x.y`                     |
+| `release/v2.10`| `dev-v2.10`   | `105.x.y+up`               | `release/v1.3`      |  `7.x.y`                     |
+
+
+This will correspond in the `package.yaml` file as:
+- `chartRepoBranch: <git_release_branch>` for the chart.
+- `additionalCharts.upstreamOptions.chartRepoBranch: <git_release_branch>` for the CRD. 
+
+
+
+--- 
+
+### How the versions are calculated? 
+
+> Only the repo-prefix versions (the version for the charts inside the rancher/charts repo) are calculated.
+
+> The chart upstream version is used as it comes from the upstream repository.
+
+> Final result is always something like: `10X.y.z+upa.b.c`
+
+The repo prefix versions will be calculated: 
+- considering the configured branch in the `package.yaml`: `chartRepoBranch: <git_release_branch>`:
+   - this defined the Major version of the repo-prefix version (i.e., `105.`; `104.`... etc)
+- considering the target `dev-v2.X` branch in the `rancher/charts` repository. 
+   - this must be defined according to the previous table considering the rancher and charts repository release lines.
+- considering the latest chart version present in the rancher/charts repository. 
+   - the latest chart version vs the to release chart version will be used to calculate if it is a:
+        - patch bump
+        - minor bump
+
+See the following examples:
+
+| rancher branch  | charts branch | chart repo-prefix-version | cis-operator branch | cis-operator chart version to release| latest chart version present on charts repo | final calculated version |
+|-----------------|---------------|---------------------------|---------------------|---------------------------|---                              |---                |
+| `release/v2.9`  | `dev-v2.9`    | `104.x.y+up`              | `release/v1.2`      | `6.0.0`                   | `103.9.9+up5.9.9`               |`104.0.0+up6.0.0`  |
+| `release/v2.9`  | `dev-v2.9`    | `104.x.y+up`              | `release/v1.2`      | `6.1.2`                   | `104.0.0+up6.1.1`               |`104.0.1+up6.1.2`  |
+| `release/v2.10` | `dev-v2.10`   | `105.x.y+up`              | `release/v1.3`      | `7.0.0`                   | `6.9.9`                         |`105.0.0+up7.0.0`  |
+| `release/v2.10` | `dev-v2.10`   | `105.x.y+up`              | `release/v1.3`      | `7.1.0`                   | `105.0.0+up7.0.0`               |`105.1.0+up7.1.0`  |
+| `release/v2.10` | `dev-v2.10`   | `105.x.y+up`              | `release/v1.3`      | `8.0.0`                   | `105.1.0+up7.1.0`               |`105.2.0+up8.0.0`  |
+
+In a nutshell. 
+
+- `Major bumps` only happen when there is a new release line for Rancher (e.g., 2.7 -> 2.8)
+- `Minor bumps` happen when the `to-be-released` version has a `Major or Minor bump` to the `latest version`.
+- `Patch bumps` happen when the `to-be-released` version has a `Patch bump` to the `latest version`.
