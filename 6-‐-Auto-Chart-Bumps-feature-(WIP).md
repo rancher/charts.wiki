@@ -110,6 +110,7 @@ This will correspond in the `package.yaml` file as:
 4. The release team will execute 1 first manual execution.
 5. The release team will implement the automatic trigger.  
 
+---
 
 ### How the versions are calculated? 
 
@@ -117,7 +118,7 @@ This will correspond in the `package.yaml` file as:
 
 > The chart upstream version is used as it comes from the upstream repository.
 
-> Final result is always something like: `10X.y.z+upa.b.c`
+> Final result is always something like: `10X.y.z(repo-prefix)+upa.b.c(upstream chart)`
 
 The repo prefix versions will be calculated: 
 - considering the configured branch in the `package.yaml`: `chartRepoBranch: <git_release_branch>`:
