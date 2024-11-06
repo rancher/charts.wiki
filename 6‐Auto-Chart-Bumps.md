@@ -1,5 +1,7 @@
 There is an automatic chart bump feature available to each chart owner who may want to use it. 
 
+`WORK IN PROGRESS`
+
 The `auto-chart-bump` will: 
 1. Check the upstream chart repository for new updates. 
 2. Fetch and Pull the changes to the rancher/charts repository.
