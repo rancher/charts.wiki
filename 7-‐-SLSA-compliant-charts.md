@@ -21,3 +21,4 @@ Therefore, we can not overwrite it once the chart is released.
 
 More information on SLSA compliance: <TO_BE_IMPLEMENTED>
 
+PR implementing this sync bypass: https://github.com/rancher/charts-build-scripts/pull/153
