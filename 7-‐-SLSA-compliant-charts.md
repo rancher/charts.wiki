@@ -19,6 +19,6 @@ Once the image is defined there, it will no longer be synced to the prime regist
 The images with SLSA compliance must sync with the prime registry from the upstream repository. 
 Therefore, we can not overwrite it once the chart is released. 
 
-More information on SLSA compliance: <TO_BE_IMPLEMENTED>
+More information on SLSA compliance: [SLSA Guidance Doc](https://docs.google.com/document/d/13iHi5uRE3MSyGPZUqeop3ixqTstDfJi5oIxaJvyLLl8/edit?tab=t.0#heading=h.3ume7jittifk)
 
 PR implementing this sync bypass: https://github.com/rancher/charts-build-scripts/pull/153
