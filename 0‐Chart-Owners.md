@@ -1,3 +1,10 @@
+Chart owners must only target the `dev-v2.*` branches. 
+
+A chart owner should never merge anything on a `release-v2.*` branch. 
+Those branches (`release-v2.*`) are the responsibility of the release team `only`.
+
+--- 
+
 ## Updating Charts
 
 Since this repository uses [`rancher/charts-build-scripts`](https://github.com/rancher/charts-build-scripts), making changes to this repository involves three steps:
