@@ -1,6 +1,5 @@
 There is an automatic chart bump feature available to each chart owner who may want to use it. 
 
-`WORK IN PROGRESS`
 
 The `auto-chart-bump` will: 
 1. Check the upstream chart repository for new updates. 
@@ -109,8 +108,8 @@ This will correspond in the `package.yaml` file as:
 1. Apply the described standards above (only open the PRs; wait to merge them).
 2. Schedule a specific support meeting with (Nicholas) from the release team. 
 3. Upon validation, merge the PRs. 
-4. The release team will execute 1 first manual execution.
-5. The release team will implement the automatic trigger.  
+4. Execute 1 first manual execution. [Manual Trigger](https://github.com/rancher/charts/actions/workflows/auto-bump-manual-trigger.yaml)
+5. Implement the automatic trigger, see the examples: ([Auto Bump Yaml](https://github.com/rancher/charts/blob/dev-v2.10/.github/workflows/auto-bump.yaml);[Manual Trigger Yaml](https://github.com/rancher/charts/blob/dev-v2.10/.github/workflows/auto-bump-manual-trigger.yaml))  
 
 ---
 
