@@ -10,7 +10,7 @@ We serve these charts to our clients in 3 ways:
 
 There is a CODEOWNERs file defining teams responsible by each chart:
 
-https://github.com/rancher/charts/blob/release-v2.9/.github/CODEOWNERS
+https://github.com/rancher/charts/blob/dev-v2.10/.github/CODEOWNERS
 
 Current latest active release branch: `release-v2.9`
 
