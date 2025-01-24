@@ -148,3 +148,18 @@ In a nutshell.
 - `Major bumps` only happen when there is a new release line for Rancher (e.g., 2.7 -> 2.8)
 - `Minor bumps` happen when the `to-be-released` version has a `Major or Minor bump` to the `latest version`.
 - `Patch bumps` happen when the `to-be-released` version has a `Patch bump` to the `latest version`.
+
+---
+
+## Warning
+
+This feature does not cover the following scenario:
+
+Suppose you have the following versions already released:
+- 104.1.0+up...
+- 104.2.0+up...
+- 104.2.1+up...
+
+And you want to release a new version like: `104.1.1+up...`
+
+This is not possible. 
