@@ -68,7 +68,7 @@ additionalCharts:
 
 - `charts` folder
     - This must be the same folder for the chart files, in the upstream repository
-    - (rancher-cis-benchmark chart folder example)[https://github.com/rancher/cis-operator/tree/release/v1.3/chart]
+    - [rancher-cis-benchmark chart folder example](https://github.com/rancher/cis-operator/tree/release/v1.3/chart)
     - `subdirectory: <chart_folder_on_upstream_repository>` in the `package.yaml` file.
 
 
