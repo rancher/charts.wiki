@@ -9,14 +9,17 @@ Those branches (`release-v2.*`) are the responsibility of the release team `only
 
 Since this repository uses [`rancher/charts-build-scripts`](https://github.com/rancher/charts-build-scripts), making changes to this repository involves three steps:
 1. Adding or modifying an existing `Package` tracked in the `packages/` directory usually involves: 
+   - manual update at `package.yaml`file.
    - `make prepare`
+        - sometimes, you will need to make manual changes after `prepare`; you should do it on the newly generated `charts` folder. 
+        - you should not make manual changes at `generated-changes`folder!
    - `make patch`
    - `make clean`
 2. Running `make charts` to automatically generate assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) based on the contents of `packages/`.
 3. [CI] Running `make validate` to ensure that all generated assets are up-to-date and ready to be merged.
 
 `TIP`:
-Specify the package on the `make prepare; make patch; make charts` so you avoid modifying any other in-development charts that is not your own. 
+Specify the package on the `make prepare; make patch; make charts`; so you avoid modifying any other in-development charts that are not your own. 
 
 e.g.,:
 ```(bash)
@@ -36,6 +39,9 @@ PACKAGE=rancher-istio/1.18/rancher-istio make charts
 
 
 More info at: [3-Makefile](https://github.com/rancher/charts/wiki/3%E2%80%90Makefile)
+
+
+> The knowledge transfer on doing chart bumps is the responsibility of the chart owner team. 
 
 
 ---
