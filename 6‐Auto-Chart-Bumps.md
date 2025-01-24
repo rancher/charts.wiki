@@ -62,6 +62,8 @@ additionalCharts:
       addCRDValidationToMainChart: true
 ```
 
+> See the package.yaml from rancher-cis-benchmark for a good example: https://github.com/rancher/charts/blob/dev-v2.10/packages/rancher-cis-benchmark/package.yaml
+
 ### upstream repository dir structure
 
 - `charts` folder
