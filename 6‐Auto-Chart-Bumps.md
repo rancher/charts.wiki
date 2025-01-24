@@ -74,7 +74,7 @@ additionalCharts:
 
 - `crds` folder
     - This must be the same folder for the crd templates, `if any` in the upstream repository
-    - (rancher-cis-benchmark crds folder example)[https://github.com/rancher/cis-operator/tree/release/v1.3/crds]
+    - [rancher-cis-benchmark crds folder example](https://github.com/rancher/cis-operator/tree/release/v1.3/crds)
     - `additionalCharts.upstreamOptions.subdirectory: <chart_subddir_crd_folder_on_upstream_repository>`
 
 
