@@ -90,11 +90,11 @@ additionalCharts:
 
 See the example for `rancher-cis-benchmark` chart:
 
-| rancher branch | charts branch | chart repo-prefix-version  | cis-operator branch |  cis-operator chart versions |
-|---             |---            |---                         |---                  |---                           |
-| `release/v2.8` | `dev-v2.8`    | `103.x.y+up`               | `release/v1.1`      |  `5.x.y`                     |
-| `release/v2.9` | `dev-v2.9`    | `104.x.y+up`               | `release/v1.2`      |  `6.x.y`                     |
-| `release/v2.10`| `dev-v2.10`   | `105.x.y+up`               | `release/v1.3`      |  `7.x.y`                     |
+| rancher branch | charts branch | chart repo-prefix-version +up version  | cis-operator branch |  cis-operator chart versions |
+|---             |---            |---                                     |---                  |---                           |
+| `release/v2.8` | `dev-v2.8`    | `103.x.y+up5.x.y`                      | `release/v1.1`      |  `5.x.y`                     |
+| `release/v2.9` | `dev-v2.9`    | `104.x.y+up6.x.y`                      | `release/v1.2`      |  `6.x.y`                     |
+| `release/v2.10`| `dev-v2.10`   | `105.x.y+up7.x.y`                      | `release/v1.3`      |  `7.x.y`                     |
 
 
 This will correspond in the `package.yaml` file as:
