@@ -5,9 +5,9 @@ Those branches (`release-v2.*`) are the responsibility of the release team `only
 
 --- 
 
-## Needed dependencies to use the `make commands`
+## Dependencies
 
-This project requires the GNU versions of `patch` and `diff` to ensure consistent behavior across different platforms.
+This project requires the GNU versions of `patch` and `diff` to ensure consistent behavior across different platforms when performing `chart bumps`
 
 **Linux**
 
