@@ -5,6 +5,39 @@ Those branches (`release-v2.*`) are the responsibility of the release team `only
 
 --- 
 
+## Needed dependencies to use the `make commands`
+
+This project requires the GNU versions of `patch` and `diff` to ensure consistent behavior across different platforms.
+
+**Linux**
+
+Please use your distribution's package manager to install the necessary packages:
+
+* **SUSE Tumbleweed:**
+    ```bash
+    sudo zypper install patch diffutils
+    ```
+
+* **Ubuntu:**
+    ```bash
+    sudo apt-get update
+    sudo apt-get install patch diffutils
+    ```
+
+* **Fedora:**
+    ```bash
+    sudo dnf install patch diffutils
+    ```
+
+**macOS**
+
+If you are using macOS, we recommend installing the GNU versions of `patch` and `diff` using Homebrew:
+
+```bash
+brew install gpatch diffutils
+```
+
+
 ## Updating Charts
 
 Since this repository uses [`rancher/charts-build-scripts`](https://github.com/rancher/charts-build-scripts), making changes to this repository involves three steps:
