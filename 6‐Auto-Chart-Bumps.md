@@ -22,7 +22,7 @@ with the addition of an extra step that is to calculate the next version accordi
 ```mermaid
 
 flowchart LR;
-    A[make prepare] --> B[Calculate New Version] --> C[make patch] --> D[make clean] --> E[make chart]
+    A[make prepare] --> B[Calculate New Version] --> C[make icons] --> D[make patch] --> E[make clean] --> F[make chart]
 
 ```
 
