@@ -12,6 +12,7 @@
 | `make patch` | Updates your `generated-changes/` to reflect the difference between upstream and the current working directory of your branch (note: this command should only be run after `make prepare`).| - Unlike `make prepare`, `PACKAGE=<packagePrefix>` must point to an exact folder in which a `package.yaml` resides in `packages/`. <br> - *If you are working with a local chart with no dependencies, this command does nothing.*|
 | `make clean` | Cleans up all the working directories of charts to get your repository ready for a PR. | - Supports `PACKAGE=<packagePrefix>` as defined above. <br> - *If you are working with a local chart with no dependencies, this command does nothing.*|
 | `make charts` | Runs `make prepare` and then exports your charts to `assets/` and `charts/` and generates or updates your `index.yaml`. |Supports `PACKAGE=<packagePrefix>` as defined above. |
+| `make icons` | Downloads the Icon at `icon field` to `assets/logos`, this path will later be placed at `index.yaml`and `Chart.yaml` by `make charts` |Supports `PACKAGE=<packagePrefix>` as defined above. |
 
 Please see [1-Developing](https://github.com/rancher/charts/wiki/1%E2%80%90Developing) for more information on how to use these commands in a normal developer workflow.
 
