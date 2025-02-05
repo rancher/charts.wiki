@@ -6,6 +6,7 @@ The `auto-chart-bump` will:
 2. Fetch and Pull the changes to the rancher/charts repository.
 3. Calculate the proper versioning standard on a new version to bump the chart. 
 4. Create a PR targeting the proper dev-v2.X branch.
+5. Download the Icon and overwrite its path at `index.yaml and Chart.yaml` for Air-Gapped customers
 
 The goal is to avoid any manual changes in the development branches by the chart owners.
 This way, they will have to handle only one upstream chart repository. 
