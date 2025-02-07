@@ -58,7 +58,7 @@ additionalCharts:
       chartRepoBranch: <chart_active_release_branch>
       subdirectory: <chart_subddir_crd_folder_on_upstream_repository>
     crdOptions:
-      templateDirectory: <crd_local_template_dir_for_executing_the_bump>(arbitrary)
+      templateDirectory: <crd_local_template_dir_for_executing_the_bump>
       crdDirectory: <crd_dir_where_templates_will_be_saved>
       addCRDValidationToMainChart: true
 ```
