@@ -46,7 +46,7 @@ Since this repository uses [`rancher/charts-build-scripts`](https://github.com/r
    - `make prepare`
         - sometimes, you will need to make manual changes after `prepare`; you should do it on the newly generated `charts` folder. 
         - you should not make manual changes in the `generated-changes` folder!
-   - `make icons` to download the icon file for Air-Gapped customers (this will later be added to the index.yaml and Chart.yaml files)
+   - `make icon` to download the icon file for Air-Gapped customers (this will later be added to the index.yaml and Chart.yaml files)
    - `make patch`
    - `make clean`
 2. Running `make charts` to automatically generate assets used to serve a Helm repository (`charts/`, `assets/`, and `index.yaml`) based on the contents of `packages/`.
