@@ -43,7 +43,7 @@ A CRD Chart is a Helm Chart whose sole purpose is to install CRDs onto a cluster
 
 You should not need a CRD chart if your main chart has the following qualities:
 1) Your main chart does not install any CRDs.
-2) Even if your main chart installs CRDs, it never installs resources of that kind as part of the release. In this case, CRDs can just remain in your `templates/` directory to be managed by Helm.
+2) Your main chart installs CRDs, but it never installs resources of that kind as part of the release. In this case, CRDs can remain in `templates/` to be managed by Helm.
 3) Neither option from above applies to you, but you do not need to facilitate automatically upgrading CRDs or providing a way for a user to cleanly delete CRDs via a second Helm release. In this case, the current Helm feature of having your CRDs placed in the `crds/` directory should work for you.
 
 #### Directory Structure
