@@ -37,3 +37,7 @@ The `.github/workflows/registry.yaml` job will do:
 The process has redundant safety checks in place to prevent any image/tag dependency being overwritten in Prime registry`
 
 > regsync was deprecated, we are using 'go-containerruntime' and 'cosign' for this process. 
+
+Implementations made by the following Pull Requests:
+- https://github.com/rancher/charts-build-scripts/pull/224
+- https://github.com/rancher/charts/pull/5804
