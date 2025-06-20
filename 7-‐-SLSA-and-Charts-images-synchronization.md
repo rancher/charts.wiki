@@ -34,7 +34,7 @@ The `.github/workflows/registry.yaml` job will do:
 4. The image/tag dependency that is present only in Docker will be copied straight to `Prime registry`
 5. The image/tag dependency that is present also in `Staging registry` will be copied (`with its signatures`) to `Prime registry`
 
-The process has redundant safety checks in place to prevent any image/tag dependency being overwritten in Prime registry`
+The process has redundant safety checks in place to prevent any image/tag dependency from being overwritten in Prime registry.
 
 > regsync was deprecated, we are using 'go-containerruntime' and 'cosign' for this process. 
 
