@@ -5,7 +5,7 @@ It is of the utmost importance that no background processes are trying to sync t
 The image sync process within Rancher Prime now [only copies missing images](https://github.com/rancher/rancher-prime/pull/122), as to avoid this problem. However, Rancher charts also have a sync process:
 
 ---
-## Charts regsync Bypass
+##### Charts regsync Bypass (deprecated)
 
 The `make regsync` process at chart release time will verify each new image and tag added, with `slsactl` at the Prime registry. 
 
@@ -18,3 +18,22 @@ Once the image is defined there, it will no longer be synced to the prime regist
 `The images with SLSA compliance must sync with the prime registry from the upstream repository.`
 
 More information on SLSA compliance: [SLSA Guidance Doc](https://docs.google.com/document/d/13iHi5uRE3MSyGPZUqeop3ixqTstDfJi5oIxaJvyLLl8/edit?tab=t.0#heading=h.3ume7jittifk)
+
+--- 
+
+# Registries Sync
+
+As of `Jun 20 - 2025` there is a new registries synchronization process adopted by `charts repository`. 
+
+When releasing a chart (i.e., merging any chart from `dev-v2.*` branch to `release-v2.*` branch). 
+The `.github/workflows/registry.yaml` job will do: 
+
+1. Scan all Charts image/tag dependencies in all `.tgz` files. 
+2. Check if these image/tag dependencies are already synced in `Prime registry`.
+3. For those that are not yet synced, it will also check if the image/tag dependency is present on `Staging registry`. 
+4. The image/tag dependency that is present only in Docker will be copied straight to `Prime registry`
+5. The image/tag dependency that is present also in `Staging registry` will be copied (`with its signatures`) to `Prime registry`
+
+The process has redundant safety checks in place to prevent any image/tag dependency being overwritten in Prime registry`
+
+> regsync was deprecated, we are using 'go-containerruntime' and 'cosign' for this process. 
