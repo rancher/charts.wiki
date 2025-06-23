@@ -50,6 +50,8 @@ This process is the responsibility of the chart owners.
 
 It must be done before the chart bump.
 
+Example: https://github.com/rancher/charts/pull/5810/commits/a496196bc95545d69287a9c29e0222a3d7725fdc
+
 ```mermaid
 graph BT
     A[upstream chart repository]
