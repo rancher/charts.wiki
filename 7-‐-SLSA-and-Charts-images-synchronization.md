@@ -41,3 +41,56 @@ The process has redundant safety checks in place to prevent any image/tag depend
 Implementations made by the following Pull Requests:
 - https://github.com/rancher/charts-build-scripts/pull/224
 - https://github.com/rancher/charts/pull/5804
+
+# Overview
+
+### Chart Owner Process
+
+This process is the responsibility of the chart owners. 
+
+```mermaid
+graph BT
+    A[upstream chart repository]
+    A -->|pushes entity only| D[Docker Hub]
+    A -->|pushes entity, .sig, .att and .sbom| E[Staging Registry]
+```
+---
+
+## Scan Registries
+
+The result of this process is the 2 files: 
+- dockerToPrime.yaml
+- stagingToPrime.yaml
+
+
+```mermaid
+graph LR
+    A[charts repository sync process]
+    B[assets/*.tgz image/tag dependencies]
+    C[Docker Hub]
+    D[Staging Registry]
+
+    A --> |list| B
+    B --> |corresponds to| C
+    A --> |compare with| D
+```
+
+### Sync Registries
+
+The below behavior is hard-coded to ensure safety, the `sync-registries`: 
+- will never overwrite anything in the `Prime Registry`
+- will never try to `cosign copy` any signatures from Docker Hub. 
+
+```mermaid
+graph LR
+    A[charts repository sync process]
+    B[Docker Hub]
+    C[Staging Registry]
+    D[Prime Registry]
+
+    A --> B
+    A --> C
+    B --> |copy only entity tag| D
+    C --> |cosign copy entity, .sig, .att and sbom| D
+
+```
