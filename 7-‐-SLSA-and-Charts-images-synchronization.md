@@ -48,6 +48,8 @@ Implementations made by the following Pull Requests:
 
 This process is the responsibility of the chart owners. 
 
+It must be done before the chart bump.
+
 ```mermaid
 graph BT
     A[upstream chart repository]
