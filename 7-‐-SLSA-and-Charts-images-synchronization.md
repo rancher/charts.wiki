@@ -50,8 +50,6 @@ This process is the responsibility of the chart owners.
 
 It must be done before the chart bump.
 
-Example: https://github.com/rancher/charts/pull/5810/commits/a496196bc95545d69287a9c29e0222a3d7725fdc
-
 ```mermaid
 graph BT
     A[upstream chart repository]
@@ -66,6 +64,7 @@ The result of this process is the 2 files:
 - dockerToPrime.yaml
 - stagingToPrime.yaml
 
+Example: https://github.com/rancher/charts/pull/5810/commits/a496196bc95545d69287a9c29e0222a3d7725fdc
 
 ```mermaid
 graph LR
@@ -84,6 +83,9 @@ graph LR
 The below behavior is hard-coded to ensure safety, the `sync-registries`: 
 - will never overwrite anything in the `Prime Registry`
 - will never try to `cosign copy` any signatures from Docker Hub. 
+
+Everything is logged before/after for inspection, example:
+https://github.com/rancher/charts/actions/runs/15810654554/job/44561503914?pr=5810
 
 ```mermaid
 graph LR
