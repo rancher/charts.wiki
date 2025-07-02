@@ -47,7 +47,7 @@ graph BT
 
 ## Scan Registries
 
-The result of this process is the 2 files: 
+The result of this process are these 2 files: 
 - dockerToPrime.yaml
 - stagingToPrime.yaml
 
