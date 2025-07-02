@@ -32,10 +32,11 @@ Every month, we have the Rancher release cycle and, with it, the charts cycle.
 
 ### Batch Charts Release with Rancher Release process 
 
-1. The dates with the detailed process are communicated at `team-rancher-release-coordination`. 
-2. The chart owners merge their respective charts on the `dev-v2.*` branch. 
-3. The chart owners communicate to the Release Team once the chart is ready. 
-4. The release team will open the respective PRs to release the charts. 
+1. The dates with the confluence tables are communicated at `team-rancher-release-coordination`. 
+2. The chart owners must fill the dates for `QA sign-off` and `UnRC` when they happen.
+3. The chart owners merge their respective charts on the `dev-v2.*` branch. 
+4. The release team will execute the release once all charts are ready,`based on the confluence tables. 
+ 
 
 Any chart owner can request an Out of Band Release (i.e., a chart release for a single chart out of the rancher release cycle).
 
