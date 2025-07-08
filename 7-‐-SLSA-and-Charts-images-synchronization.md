@@ -87,3 +87,17 @@ graph LR
     C --> |cosign copy entity, .sig, .att and sbom| D
 
 ```
+
+#### No Sync from Registries
+
+Some Chart Owners prefer to push and cosign the image/tags directly to `Prime`. 
+
+That is not a problem; our CI job will recognize that the image is already present and will not overwrite it. 
+
+However, no one can push the following tags to Prime: 
+- RC's 
+- alpha's 
+- beta's 
+
+If you work with this type of tags, you should push them to `Staging` and let
+The CI from rancher/charts handle the sync process. 
