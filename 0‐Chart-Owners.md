@@ -233,3 +233,15 @@ What you should keep in mind for releasing charts:
   - kube-version annotation
   - rancher-version annotation
   - permits-os annotation (indicates Windows and/or Linux)
+
+--- 
+
+## Removing Charts 
+
+We can't every remove an already released Chart. 
+
+If the chart was not released yet (i.e., has not been merged to a `release-v2.*` branch) 
+we can remove it. 
+
+If the chart has already been released and has a severe bug, we can hide it like the following PRs:
+- [dev-v2.9 hide fleet version](https://github.com/rancher/charts/pull/5940)
