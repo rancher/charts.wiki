@@ -238,10 +238,11 @@ What you should keep in mind for releasing charts:
 
 ## Removing Charts 
 
-We can't every remove an already released Chart. 
+Never remove an already released Chart. 
 
 If the chart was not released yet (i.e., has not been merged to a `release-v2.*` branch) 
-we can remove it. 
+The release team is allowed to remove it from the `dev-v2.*` branch. 
 
 If the chart has already been released and has a severe bug, we can hide it like the following PRs:
 - [dev-v2.9 hide fleet version](https://github.com/rancher/charts/pull/5940)
+- [dev-v2.10 hide fleet version](https://github.com/rancher/charts/pull/5940)
