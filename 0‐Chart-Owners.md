@@ -245,4 +245,4 @@ The release team is allowed to remove it from the `dev-v2.*` branch.
 
 If the chart has already been released and has a severe bug, we can hide it like the following PRs:
 - [dev-v2.9 hide fleet version](https://github.com/rancher/charts/pull/5940)
-- [release-v2.9 hide fleet version](https://github.com/rancher/charts/pull/5940)
+- [release-v2.9 hide fleet version](https://github.com/rancher/charts/pull/5941)
