@@ -121,7 +121,13 @@ For more information on how package versioning works, please see [1-Developing](
 
 ##### Local Charts
 
-- For local charts, we don't follow any complex versioning scheme. Only one `semver`, versioning scheme `x.x.x` is being followed.
+For local charts, we used to not follow a complex versioning scheme. 
+
+Only one `semver`, versioning scheme `x.x.x` was being followed.
+
+However, we now have a series of automations and checks in place that require every chart to follow the same standard:
+
+`<10X.Y.Z>+up<a.b.c>`
 
 #### Rancher Version Annotations
 
