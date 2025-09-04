@@ -51,6 +51,7 @@ auto: true
 url: https://github.com/<chart_git_repo_url>.git
 chartRepoBranch: <git_release_branch>
 subdirectory: <chart_folder_on_upstream_repository>
+workingDir: charts # this needs to be "charts" because of automatic make icons
 additionalCharts:
   - workingDir: <additional_chart_local_folder_for_executing_the_bump>(arbitrary)
     upstreamOptions:
