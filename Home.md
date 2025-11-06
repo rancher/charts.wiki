@@ -10,17 +10,14 @@ We serve these charts to our clients in 3 ways:
 
 There is a CODEOWNERS file defining teams responsible for each chart: [CODEOWNERS Example](https://github.com/rancher/charts/blob/dev-v2.12/.github/CODEOWNERS)
 
-
-
-
 ## Branches
 
 - `dev-2.X` branches contain charts that are under active development, to be released in an upcoming Rancher release.
-- `release-v2.X` branches contain charts that have already been developed, tested, and released on an existing Rancher release.
+- `release-v2.X` branches contain charts that have already been developed, tested, and released.
 
 ## Issues
 
-All issues related to this repository must be created in the [`rancher/rancher`](https://github.com/rancher/rancher) repository.
+All issues related to this repository must be created in the [`rancher/ecm-distro-tools`](https://github.com/rancher/ecm-distro-tools) repository.
 
 ## Releases
 
