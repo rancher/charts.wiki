@@ -8,9 +8,9 @@ We serve these charts to our clients in 3 ways:
 - https://git.rancher.io/charts `Main mirror - production`
 - https://charts.rancher.io `Alternative Git Pages service`
 
-There is a CODEOWNERS file defining teams responsible for each chart:
+There is a CODEOWNERS file defining teams responsible for each chart: [CODEOWNERS Example](https://github.com/rancher/charts/blob/dev-v2.12/.github/CODEOWNERS)
 
-https://github.com/rancher/charts/blob/dev-v2.12/.github/CODEOWNERS
+
 
 
 ## Branches
