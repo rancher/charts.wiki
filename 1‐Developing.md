@@ -196,6 +196,8 @@ The only workaround for this issue is to delete the patch files manually (e.g. `
 
 ## Making Changes to Released Charts
 
+> Use this as a last resort only; changing an already released chart may affect users who are already using it. Consult with your product team always. 
+
 If a chart version that you want to make changes to has already been released (i.e. the chart already exists in `charts/`, `assets/` and `index.yaml` and the `Package` that was tracking that chart version has moved on to a future version), you will usually follow the following steps:
 
 1. Make the change directly to the `charts/{chart}/{version}` files
