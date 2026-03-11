@@ -205,7 +205,7 @@ images:
 
 ---
 
-#### Pull Requests Best-Practices
+## Pull Requests Best-Practices
 
 Please create your Pull Request title following this rule:
 
@@ -239,6 +239,35 @@ What you should keep in mind for releasing charts:
   - kube-version annotation
   - rancher-version annotation
   - permits-os annotation (indicates Windows and/or Linux)
+
+### Opening Pull Requests from Upstream Branches                                                                                                                                                                                            
+                                                                                                                                                                                                                                             
+When contributing to this repository, you can open pull requests directly from a branch in `rancher/charts` instead of a personal fork.                                                                                                    
+                                                                                                                                                                                                                                             
+**Benefits:**                                                                                                                                                                                                                              
+- GitHub Actions workflows run with an elevated token that has higher API rate limits, resulting in faster CI execution.                                                                                                                   
+                                                                                                                                                                                                                                             
+**How to do it:**                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                             
+Create your branch directly in `rancher/charts` using any name that does not match the protected patterns `dev-v2.*` or `release-v2.*`, which are reserved for release management. For example:                                            
+
+```
+fix-rancher-turtles-image-tag
+bump-fleet-0.15.0
+chore-update-monitoring-values
+```
+
+Then open your pull request targeting the appropriate `dev-v2.*` or `release-v2.*` base branch as usual.
+
+**Branch naming examples:**
+
+| ✅ Allowed | ❌ Not allowed |
+|---|---|
+| `fix/my-chart-update` | `dev-v2.14` |
+| `bump/rancher-turtles-0.26.0` | `release-v2.9` |
+| `chore/cleanup-values` | `dev-v2.15-my-feature` |
+
+> If you open a PR from a fork, some CI checks run with degraded performance due to GitHub's token permission restrictions on fork PRs.
 
 --- 
 
