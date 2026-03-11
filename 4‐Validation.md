@@ -72,3 +72,47 @@ my-chart:
 ```
 
 That way, both the removal of `0.1.2-rc3` and the addition of `0.1.2-rc4` are accepted. Later, you can remove `0.1.2-rc3` once the PR has been committed.
+
+--- 
+
+## Image Reference Validation (lint-images) 
+
+Pull requests that add or modify charts are automatically validated by `charts-build-scripts lint-images`, which replaced the previous manual validation comment workflow.
+
+### Why it matters
+
+`rancher-images.txt` is generated at release time by statically scanning `values.yaml` files. The scanner only captures an image when `repository` and `tag` are **sibling keys in the same YAML map**. If the tag is missing or misplaced:
+- **Online installs:** pods crash with `ImagePullBackOff`
+- **Airgap installs:** the image is silently excluded from `rancher-images.txt` at release time — there is no recovery path without going back online
+
+### What is enforced
+
+Three rules are checked on every image block in PR-changed chart assets:                                                                 
+| Scenario | Result |
+| --- | --- |
+| repository present, tag missing / empty / null | Blocked (`orphan_repository`) | 
+| repository present, valid tag, but repository is not rancher/* | Blocked (`wrong_namespace`) | 
+| repository present, valid tag, repository is rancher/* | Pass | 
+
+No exceptions. A Helm template fallback such as `appVersion` does not count as a tag.
+
+#### Scope
+
+Only `.tgz` assets added or modified by the current PR are scanned — not the full repository.
+
+#### Running locally
+
+Before opening a PR you can validate a specific asset:
+
+```bash
+charts-build-scripts lint-images --tgz assets/<chart>/<chart-version>.tgz
+```
+
+#### The `enabled: false` anti-pattern
+
+Do not add image references to `values.yaml` behind a disabled feature gate without a real tag. If the tag is absent at release time the image never enters `rancher-images.txt`, and airgap customers who later enable the feature will find it was never mirrored.
+
+**Rule:** only add image references to `values.yaml` when the feature is ready to ship with a real tag.
+
+For full implementation details see [`[charts-build-scripts/docs/lint-images.md](https://github.com/rancher/charts/wiki/charts-build-scripts/docs/lint-images.md)`](../charts-build-scripts/docs/lint-images.md).
+
