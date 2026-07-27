@@ -239,6 +239,8 @@ A: A version that is present in dev-v2.* branch but not present in the release-v
 
 **Q: Can I bump versions in dev branches but not release in this cycle?**
 A: Yes, in that case you have 2 options. 
-    - leave the `ToRelease` field as `false`
-    - omit the chart version in the release tracking yaml completely. 
-The first option (`ToRelease: false`) is deeply appreciated
+- leave the `ToRelease` field as `false`
+- omit the chart version in the release tracking yaml completely. 
+
+The first option (`ToRelease: false`) is deeply appreciated as it leaves no doubt for the release team whether the team forgot about it or not. 
+
