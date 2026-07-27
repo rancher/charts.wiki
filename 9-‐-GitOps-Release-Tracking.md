@@ -6,6 +6,17 @@ Release tracking moved from Confluence tables to YAML files in `automation-core`
 
 **Workflow:** Edit YAML → Open PR → Merge 
 
+## Goal
+
+The goal of this new approach is to replace the old Confluence Tables. 
+
+The Confluence Tables had 2 purposes: 
+1. The release team needs to know what to release in a given cycle. 
+     - Including the QA-Sign-off + UnRC's information that are necessary to release any chart version. 
+2. Support Matrix needs to know what was released in that cycle. 
+
+This GitOps workflow aims for the same 2 purposes, nothing more, nothing less. 
+
 ---
 
 ## File Structure
