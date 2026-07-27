@@ -71,7 +71,7 @@ cat release/2.14.4.yaml | grep -A 5 "your-chart-name"
 
 ### 2. Chart Version Missing
 
-If your chart not in file:
+If your chart and/or version is not in file:
 ```yaml
 your-chart:
   "its-version":  
