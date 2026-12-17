@@ -1,4 +1,6 @@
-# Introducing a new package
+# Developing
+
+## Introducing a new package
 
 Introducing a new package usually requires 2 steps: 
 - creating a directory under `packages` 
@@ -50,7 +52,7 @@ subdirectory: charts/mychart # optional
 
 ---
 
-# Making Changes To Packages
+## Making Changes To Packages
 
 As a developer making changes to a particular package, you will usually follow the following steps:
 
